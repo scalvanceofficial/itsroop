@@ -50,7 +50,6 @@ class ProfileController extends Controller
             'type' => 'required',
             'address_line_1' => 'required',
             'city' => 'required|string|max:255',
-            'pincode' => 'nullable|string|max:255',
         ], [
             'recipient_first_name.required' => 'First name is required.',
             'recipient_last_name.required' => 'Last name is required.',
@@ -94,7 +93,6 @@ class ProfileController extends Controller
             'recipient_last_name' => 'required',
             'address_line_1' => 'required',
             'city' => 'required|string|max:255',
-            'pincode' => 'nullable|string|max:255',
         ], [
             'recipient_first_name.required' => 'First name is required.',
             'recipient_last_name.required' => 'Last name is required.',
