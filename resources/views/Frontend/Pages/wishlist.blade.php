@@ -112,8 +112,8 @@
                 <div class="tf-categories-wrap justify-content-center">
                     <div class="tf-categories-container">
                         <div class="collection-content text-center">
-                            <h4 class="text_green-1">Your wishlist is empty!</h4>
-                            <p class="mt-3">Nothing in your wishlist yet. Discover eco-friendly finds you'll love!</p>
+                            <h4 class="text_green-1">Your wishlist is empty</h4>
+                            <p class="mt-3">Start exploring our collection and add your favourite items to continue shopping</p>
                             <br>
                             <a href="{{ route('frontend.products') }}"
                                 style="background:#4CAF50; color:#fff; padding:10px 20px; text-decoration:none; border-radius:5px;">

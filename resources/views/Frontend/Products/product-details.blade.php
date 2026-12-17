@@ -40,7 +40,7 @@
     </style>
     <div class="tf-page-title">
         <div class="container-full">
-            <div class="heading text-center">Your Products Is Here</div>
+            <div class="heading text-center">Your product is here</div>
         </div>
     </div>
     <section class="flat-spacing-4 pt_0  mt-5">
@@ -162,8 +162,8 @@
                                 <div>
                                     <h6 class="fw-6">{{ $product->tag_line }}</h6>
                                 </div>
-                                <div class="tf-product-info-liveview">
-                                    <div class="liveview-count" id="productStock">0</div>
+                                <div class="tf-product-info-liveview" style="display: none;">
+                                    <div class="liveview-count" id="productStock"></div>
                                     <p class="fw-6" id="stockStatus"></p>
                                 </div>
                                 <div class="tf-product-info-variant-picker">
@@ -256,8 +256,9 @@
                                                 <div class="icon">
                                                     <i class="icon-delivery-time"></i>
                                                 </div>
-                                                <p>Estimate delivery times:
-                                                    <span class="fw-7">10-15 days</span>
+                                                <p>Estimated delivery time for international order:
+                                                    <span class="fw-7">10-15 working days</span><br>
+                                                    For orders within UK: <span class="fw-7">3-5 working days</span>
                                                 </p>
                                             </div>
                                         </div>
@@ -266,7 +267,7 @@
                                                 <div class="icon">
                                                     <i class="icon-return-order"></i>
                                                 </div>
-                                                <p>Return within <span class="fw-7">07 days</span> of purchase. Duties &
+                                                <p>Return within <span class="fw-7">7 days</span> of delivery. Duties &
                                                     taxes are non-refundable.</p>
                                             </div>
                                         </div>
@@ -275,7 +276,7 @@
                                 <div class="tf-product-info-trust-seal">
                                     <div class="tf-product-trust-mess">
                                         <i class="icon-safe"></i>
-                                        <p class="fw-6">Guarantee Safe <br> Checkout</p>
+                                        <p class="fw-6">Guaranteed Safe <br> Checkout</p>
                                     </div>
                                     <div class="tf-payment">
                                         <img src="/frontend/images/payments/visa.png" alt="">
@@ -348,51 +349,69 @@
                 <div class="col-12">
                     <div>
                         <div class="d-flex flex-column gap-20">
-                            <div class="row g-4">
-                                <!-- Description -->
-                                <div class="col-12 col-md-4">
-                                    <div class="p-4 border rounded shadow-sm h-100 bg-white">
-                                        <h5 class="fw-bold mb-3">Description</h5>
-                                        <div class="text-muted description">
-                                            {!! $product->description !!}
+                            @php
+                                $hasDescription = !empty(trim(strip_tags($product->description ?? '')));
+                                $hasHighlights = !empty(trim(strip_tags($product->highlights ?? '')));
+                                $additionalInfoItems = [];
+                                foreach ($product_property_labels as $property_label) {
+                                    $values = getProductPropertyValues($product->id, $property_label)
+                                        ->map(fn($v) => $v->propertyValue->name)
+                                        ->filter()
+                                        ->implode(', ');
+                                    if (!empty($values)) {
+                                        $additionalInfoItems[$property_label] = $values;
+                                    }
+                                }
+                                $hasAdditionalInfo = !empty($additionalInfoItems);
+                            @endphp
+                            @if ($hasDescription || $hasHighlights || $hasAdditionalInfo)
+                                <div class="row g-4">
+                                    @if ($hasDescription)
+                                        <!-- Description -->
+                                        <div class="col-12 col-md">
+                                            <div class="p-4 border rounded shadow-sm h-100 bg-white">
+                                                <h5 class="fw-bold mb-3">Description</h5>
+                                                <div class="text-muted description">
+                                                    {!! $product->description !!}
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                </div>
+                                    @endif
 
-                                <!-- Highlights -->
-                                <div class="col-12 col-md-4">
-                                    <div class="p-4 border rounded shadow-sm h-100 bg-white">
-                                        <h5 class="fw-bold mb-3">Highlights</h5>
-                                        {{-- <div class="text-muted">{!! $product->highlights !!}</div> --}}
-                                        <div class="text-muted description">
-                                            {!! $product->highlights !!}
+                                    @if ($hasHighlights)
+                                        <!-- Highlights -->
+                                        <div class="col-12 col-md">
+                                            <div class="p-4 border rounded shadow-sm h-100 bg-white">
+                                                <h5 class="fw-bold mb-3">Highlights</h5>
+                                                {{-- <div class="text-muted">{!! $product->highlights !!}</div> --}}
+                                                <div class="text-muted description">
+                                                    {!! $product->highlights !!}
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                </div>
+                                    @endif
 
-                                <!-- Additional Information -->
-                                <div class="col-12 col-md-4">
-                                    <div class="p-4 border rounded shadow-sm h-100 bg-white">
-                                        <h5 class="fw-bold mb-3">Additional Information</h5>
-                                        <ul class="list-unstyled mb-0">
-                                            @foreach ($product_property_labels as $property_label)
-                                                @php
-                                                    $values = getProductPropertyValues($product->id, $property_label)
-                                                        ->map(fn($v) => $v->propertyValue->name)
-                                                        ->implode(', ');
-                                                @endphp
-                                                <li class="mb-2">
-                                                    <span class="fw-bold fs-16" style="color: #34634b">
-                                                        {{ $property_label }}:</span>
-                                                    <span class="text-secondary fs-16"> {{ $values }}</span>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
+                                    @if ($hasAdditionalInfo)
+                                        <!-- Additional Information -->
+                                        <div class="col-12 col-md">
+                                            <div class="p-4 border rounded shadow-sm h-100 bg-white">
+                                                <h5 class="fw-bold mb-3">Additional Information</h5>
+                                                <ul class="list-unstyled mb-0">
+                                                    @foreach ($additionalInfoItems as $property_label => $values)
+                                                        <li class="mb-2">
+                                                            <span class="fw-bold fs-16" style="color: #34634b">
+                                                                {{ $property_label }}:</span>
+                                                            <span class="text-secondary fs-16"> {{ $values }}</span>
+                                                        </li>
+                                                    @endforeach
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    @endif
                                 </div>
-                            </div>
+                            @endif
                             <div>
-                                <div class="lg_fs_18 fw-6 line py_15">Review</div>
+                                <div class="lg_fs_18 fw-6 line py_15">Review(s)</div>
                                 <div class="py_20 lg_py_30">
                                     <div class="tab-reviews write-cancel-review-wrap">
                                         <div class="tab-reviews-heading">

@@ -172,11 +172,13 @@ class ProductController extends Controller
         }
 
         $data = array_merge($data, $request->except('video'));
+        $data['highlights'] = $request->highlights ?? '';
+        $data['description'] = $request->description ?? '';
         $data['index'] = Product::max('index') + 1;
 
         $product = Product::create($data);
 
-        foreach ($request->property_values as $property_id => $property_value_ids) {
+        foreach ($request->property_values ?? [] as $property_id => $property_value_ids) {
             foreach ($property_value_ids as $property_value_id) {
                 $color_name = isset($request->color_names[$property_id][$property_value_id]) ? $request->color_names[$property_id][$property_value_id] : null;
 
@@ -243,6 +245,8 @@ class ProductController extends Controller
         $request->validate($this->rules, $this->messages);
         $data = $request->except('video');
         $data['sub_category_ids'] = $request->sub_category_ids ?? [];
+        $data['highlights'] = $request->highlights ?? '';
+        $data['description'] = $request->description ?? '';
         // Set type
         $data['video_type'] = $request->video_type;
 
@@ -272,7 +276,7 @@ class ProductController extends Controller
         // Handle property values
         $property_value_id_array = [];
 
-        foreach ($request->property_values as $property_id => $property_value_ids) {
+        foreach ($request->property_values ?? [] as $property_id => $property_value_ids) {
             foreach ($property_value_ids as $property_value_id) {
                 $property_value_id_array[] = $property_value_id;
 
@@ -525,14 +529,14 @@ class ProductController extends Controller
     private $rules = [
         'category_ids' => 'required|array',
         // 'sub_category_ids' => 'required|array',
-        'property_values' => 'required|array',
+        'property_values' => 'nullable|array',
         'name' => 'required|string|max:255|unique:products,name',
         'tag_line' => 'required|string|max:255',
         'slug' => 'required|string|max:255|unique:products,slug',
         'sku' => 'required|string|max:100|unique:products,sku',
         // 'hsn' => 'required|string|max:50',
-        'highlights' => 'required|string',
-        'description' => 'required|string',
+        'highlights' => 'nullable|string',
+        'description' => 'nullable|string',
         'video_type' => 'nullable|in:video,youtube_link,remove_type',
         'video' => 'required_if:video_type,video|file|mimes:mp4',
         'youtube_link' => 'required_if:video_type,youtube_link',

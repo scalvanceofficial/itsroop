@@ -201,7 +201,7 @@
                                     </a>
                                 </div>
                                 <div class="tf-page-cart_imgtrust">
-                                    <p class="text-center fw-6">Guarantee Safe Checkout</p>
+                                    <p class="text-center fw-6">Guaranteed Safe Checkout</p>
                                     <div class="cart-list-social">
                                         <div class="payment-item">
                                             <svg viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" role="img"

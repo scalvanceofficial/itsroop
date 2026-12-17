@@ -95,7 +95,7 @@
                                 <div class="box-field">
                                     <div class="tf-field style-1 text-start">
                                         <input class="tf-field-input tf-input" name="pincode" type="text"
-                                            id="AddressZipNew" name="AddressZipNew">
+                                            id="AddressZipNew">
                                         <label class="tf-field-label fw-4 text_black-2" for="AddressZipNew">
                                             Postal/ZIP Code
                                         </label>

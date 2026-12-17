@@ -50,12 +50,10 @@ class ProfileController extends Controller
             'type' => 'required',
             'address_line_1' => 'required',
             'city' => 'required|string|max:255',
-            'pincode' => 'required|numeric|digits:6',
+            'pincode' => 'nullable|string|max:255',
         ], [
             'recipient_first_name.required' => 'First name is required.',
             'recipient_last_name.required' => 'Last name is required.',
-            'pincode.required' => 'Pincode is required.',
-            'pincode.numeric' => 'Pincode must be a number.',
         ]);
 
         $user = Auth::user();
@@ -77,7 +75,7 @@ class ProfileController extends Controller
             'address_line_1' => $request->address_line_1,
             'address_line_2' => $request->address_line_2,
             'city' => $request->city,
-            'pincode' => $request->pincode,
+            'pincode' => $request->pincode ?? '',
             'type' => $request->type,
             'default' => $request->default ? 'YES' : 'NO',
         ]);
@@ -96,12 +94,10 @@ class ProfileController extends Controller
             'recipient_last_name' => 'required',
             'address_line_1' => 'required',
             'city' => 'required|string|max:255',
-            'pincode' => 'required|numeric|digits:6',
+            'pincode' => 'nullable|string|max:255',
         ], [
             'recipient_first_name.required' => 'First name is required.',
             'recipient_last_name.required' => 'Last name is required.',
-            'pincode.required' => 'Pincode is required.',
-            'pincode.numeric' => 'Pincode must be a number.',
         ]);
 
 
@@ -119,7 +115,9 @@ class ProfileController extends Controller
 
         $address = Address::find($request->address_id);
 
-        $address->update($request->all());
+        $data = $request->all();
+        $data['pincode'] = $request->pincode ?? '';
+        $address->update($data);
 
         return response()->json([
             'status' => 'success',

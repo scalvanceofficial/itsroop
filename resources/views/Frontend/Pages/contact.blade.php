@@ -27,8 +27,8 @@
                         <p>(623) 934-2400</p>
                     </div>
                     <div class="mb_20">
-                        <p class="mb_15"><strong>Email</strong></p>
-                        <p>EComposer@example.com</p>
+                        <p class="mb_15" style="font-size: calc(1em + 3pt);"><strong>Email</strong></p>
+                        <p style="font-size: calc(1em + 3pt);"><a href="mailto:info@itsroop.com">info@itsroop.com</a></p>
                     </div>
                     <div class="mb_36">
                         <p class="mb_15"><strong>Open Time</strong></p>
